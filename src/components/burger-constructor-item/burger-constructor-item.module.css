@@ -1,0 +1,6 @@
+@import url('../../index.css');
+
+.item {
+  display: flex;
+  align-items: center;
+}

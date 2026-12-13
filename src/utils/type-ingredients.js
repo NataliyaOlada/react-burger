@@ -6,12 +6,12 @@ export const typeIngredients = [
   },
   {
     id: 2,
-    type: 'sauce',
-    name: 'Соусы',
+    type: 'main',
+    name: 'Начинки',
   },
   {
     id: 3,
-    type: 'main',
-    name: 'Начинки',
+    type: 'sauce',
+    name: 'Соусы',
   },
 ];

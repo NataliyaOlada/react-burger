@@ -16,7 +16,21 @@
 }
 
 .ingredients {
-  height: 686px;
+  min-height: 686px;
   margin-top: 40px;
-  overflow-y: scroll;
+  overflow-y: auto;
+}
+
+.nav-tab {
+  position: relative;
+}
+
+.nav-tab::after {
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  padding: 2px 4px;
+  font-size: 10px;
+  background: white;
+  content: attr(data-top) ' | ' attr(data-height);
 }

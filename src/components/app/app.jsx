@@ -1,29 +1,21 @@
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
 import { BurgerIngredients } from '@components/burger-ingredients/burger-ingredients';
-import { getIngredients } from '@utils/api.js';
+import { fetchIngredients } from '@services/thunks.js';
 
 import styles from './app.module.css';
 
 export const App = () => {
-  const [ingredients, setIngredients] = useState([]);
-  const [isPending, setIsPending] = useState(true);
+  const dispatch = useDispatch();
+  const { ingredients, loading } = useSelector((state) => state.ingredients);
+
   useEffect(() => {
-    getIngredients()
-      .then((data) => {
-        setIngredients(data);
-      })
-      .catch((error) => {
-        console.error('Ошибка при получении данных', error);
-        setIngredients([]);
-      })
-      .finally(() => {
-        setIsPending(false);
-      });
-  }, []);
+    dispatch(fetchIngredients());
+  }, [dispatch]);
 
   return (
     <div className={styles.app}>
@@ -32,12 +24,12 @@ export const App = () => {
         Соберите бургер
       </h1>
       <main className={`${styles.main} pl-5 pr-5`}>
-        {isPending ? (
+        {loading ? (
           <Preloader />
         ) : (
           <>
-            <BurgerIngredients ingredients={ingredients} />
-            <BurgerConstructor ingredients={ingredients} />
+            <BurgerIngredients ingredients={ingredients.data} />
+            <BurgerConstructor />
           </>
         )}
       </main>
