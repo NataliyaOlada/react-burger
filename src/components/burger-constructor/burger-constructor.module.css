@@ -16,11 +16,6 @@
   overflow-y: scroll;
 }
 
-.item {
-  display: flex;
-  align-items: center;
-}
-
 .itemTopBottom {
   max-height: 80px;
   margin-left: 48px;
