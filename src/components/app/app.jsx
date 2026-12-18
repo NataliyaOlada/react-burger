@@ -11,7 +11,7 @@ import styles from './app.module.css';
 
 export const App = () => {
   const dispatch = useDispatch();
-  const { ingredients, loading } = useSelector((state) => state.ingredients);
+  const { loading } = useSelector((state) => state.ingredients);
 
   useEffect(() => {
     dispatch(fetchIngredients());
@@ -28,7 +28,7 @@ export const App = () => {
           <Preloader />
         ) : (
           <>
-            <BurgerIngredients ingredients={ingredients.data} />
+            <BurgerIngredients />
             <BurgerConstructor />
           </>
         )}

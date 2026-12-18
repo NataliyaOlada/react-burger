@@ -20,7 +20,8 @@ const ingredientsSlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchIngredients.fulfilled, (state, action) => {
-        state.ingredients = action.payload;
+        state.ingredients =
+          action?.payload && 'data' in action.payload ? action.payload.data : [];
         state.loading = false;
       })
       .addCase(fetchIngredients.rejected, (state, action) => {

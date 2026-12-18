@@ -3,6 +3,7 @@ import {
   CurrencyIcon,
   Button,
 } from '@krgaa/react-developer-burger-ui-components';
+import { useState } from 'react';
 import { useDrop } from 'react-dnd';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -21,6 +22,7 @@ import { createOrder } from '@services/thunks.js';
 import styles from './burger-constructor.module.css';
 
 export const BurgerConstructor = () => {
+  const [ingredientsConstructor, setIngredientsConstructor] = useState([]);
   const totalPrice = useSelector(getTotalPrice);
   const dispatch = useDispatch();
   const { bun, ingredients } = useSelector((state) => state.burgerConstructor);
@@ -29,7 +31,6 @@ export const BurgerConstructor = () => {
   const { isModalOpen, openModal, closeModal } = useModal();
 
   const handleCreateOrder = () => {
-    let ingredientsConstructor = [];
     ingredientsConstructor.push(bun._id);
     for (const item of ingredients) {
       ingredientsConstructor.push(item._id);
@@ -60,6 +61,11 @@ export const BurgerConstructor = () => {
     dispatch(removeIngredient(item.key));
   }
 
+  function handleCloseOrderDetails() {
+    closeModal();
+    setIngredientsConstructor([]);
+  }
+
   return (
     <section className={styles.burger_constructor} ref={drop}>
       {bun ? (
@@ -80,7 +86,7 @@ export const BurgerConstructor = () => {
           </div>
         </div>
       )}
-      <div className={styles.components}>
+      <div className={`${styles['components']} custom-scroll`}>
         {ingredients?.length ? (
           ingredients.map((ingredient, index) => (
             <BurgerConstructorItem
@@ -128,12 +134,12 @@ export const BurgerConstructor = () => {
           size="large"
           htmlType="button"
           onClick={handleCreateOrder}
-          disabled={isLoading}
+          disabled={isLoading || !bun}
         >
           {isLoading ? 'Оформление...' : 'Оформить заказ'}
         </Button>
         {order && isModalOpen && (
-          <Modal showModal={isModalOpen} onClose={closeModal}>
+          <Modal showModal={isModalOpen} onClose={handleCloseOrderDetails}>
             <OrderDetails order={order} />
           </Modal>
         )}

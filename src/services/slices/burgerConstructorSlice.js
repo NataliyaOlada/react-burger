@@ -11,20 +11,33 @@ const burgerConstructorSlice = createSlice({
   initialState,
   reducers: {
     // Добавление ингредиента
-    addIngredient: (state, action) => {
-      const newIngredient = {
-        ...action.payload,
-        key: nanoid(), // Генерируем уникальный ключ для удаления
-      };
-      state.ingredients.push(newIngredient);
+    addIngredient: {
+      reducer: (state, action) => {
+        state.ingredients.push(action.payload);
+      },
+      prepare: (ingredient) => {
+        return {
+          payload: {
+            ...ingredient,
+            key: nanoid(), // Генерируем уникальный ключ для удаления
+          },
+        };
+      },
     },
 
     // Замена булки (новая заменяет старую)
-    setBun: (state, action) => {
-      state.bun = {
-        ...action.payload,
-        key: nanoid(), // У булки тоже должен быть ключ для логики отображения/удаления
-      };
+    setBun: {
+      reducer: (state, action) => {
+        state.bun = action.payload;
+      },
+      prepare: (ingredient) => {
+        return {
+          payload: {
+            ...ingredient,
+            key: nanoid(), // Генерируем уникальный ключ для удаления
+          },
+        };
+      },
     },
 
     // Сортировка
@@ -94,4 +107,5 @@ export const getIngredientCounts = createSelector(
 
 export const { addIngredient, setBun, removeIngredient, reorderIngredients } =
   burgerConstructorSlice.actions;
+
 export default burgerConstructorSlice.reducer;

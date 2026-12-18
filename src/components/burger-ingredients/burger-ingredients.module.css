@@ -16,21 +16,14 @@
 }
 
 .ingredients {
-  min-height: 686px;
-  margin-top: 40px;
+  max-height: 80vh;
   overflow-y: auto;
 }
 
-.nav-tab {
-  position: relative;
-}
+/* Для мобильных экранов уменьшаем высоту */
 
-.nav-tab::after {
-  position: absolute;
-  bottom: -16px;
-  left: 0;
-  padding: 2px 4px;
-  font-size: 10px;
-  background: white;
-  content: attr(data-top) ' | ' attr(data-height);
+@media (width <= 768px) {
+  .burger-ingredients {
+    max-height: 60vh;
+  }
 }
