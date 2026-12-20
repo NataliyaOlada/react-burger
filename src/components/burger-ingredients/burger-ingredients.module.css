@@ -16,7 +16,14 @@
 }
 
 .ingredients {
-  height: 686px;
-  margin-top: 40px;
-  overflow-y: scroll;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Для мобильных экранов уменьшаем высоту */
+
+@media (width <= 768px) {
+  .burger-ingredients {
+    max-height: 60vh;
+  }
 }

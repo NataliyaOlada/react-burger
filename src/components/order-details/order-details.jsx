@@ -1,10 +1,10 @@
 import graphics from '../../assets/graphics/graphics.png';
 
 import styles from './order-details.module.css';
-function OrderDetails() {
+function OrderDetails({ order }) {
   return (
     <div className={styles.details}>
-      <p className="text text_type_digits-large">034536</p>
+      <p className="text text_type_digits-large">{order.order.number}</p>
       <p className="text text_type_main-medium mt-1">идентификатор заказа</p>
       <img
         className={styles.image}
