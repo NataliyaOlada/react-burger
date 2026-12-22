@@ -1,18 +1,21 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { API } from '@utils/api.js';
+import { host } from '@utils/constants.js';
 
 export const fetchIngredients = createAsyncThunk('ingredients/fetch', async () => {
-  const response = await fetch(API + '/api/ingredients');
+  const response = await fetch(host + '/api/ingredients');
   return response.json();
 });
 
 export const createOrder = createAsyncThunk(
   'order/create',
   async (ingredients, { rejectWithValue }) => {
-    const response = await fetch(API + '/api/orders', {
+    const response = await fetch(host + '/api/orders', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: localStorage.getItem('accessToken'),
+      },
       body: JSON.stringify({ ingredients }),
     });
     if (!response.ok) {

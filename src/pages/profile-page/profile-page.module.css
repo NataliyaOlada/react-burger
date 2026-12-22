@@ -1,0 +1,56 @@
+.main {
+  display: flex;
+  flex-direction: row;
+  max-width: 860px;
+  margin: auto;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 320px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text {
+  text-align: left;
+}
+
+.item {
+  padding: 17px 0;
+}
+
+.link {
+  text-decoration: none;
+  transition: color 0.5s ease;
+}
+
+.link:hover {
+  color: #f2f2f3;
+}
+
+.editSection {
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.form {
+  width: 100%;
+}
+
+.form div {
+  width: 100%;
+}
+
+.form svg {
+  margin-left: 190px;
+}

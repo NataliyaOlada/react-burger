@@ -1,12 +1,14 @@
 import { CurrencyIcon, Counter } from '@krgaa/react-developer-burger-ui-components';
 import { useDrag } from 'react-dnd';
 import { useSelector } from 'react-redux';
+import { Link, useLocation } from 'react-router-dom';
 
 import { getIngredientCounts } from '@services/slices/burgerConstructorSlice.js';
 
 import styles from './burger-ingredients-item.module.css';
 
-function BurgerIngredientsItem({ item, onClick }) {
+function BurgerIngredientsItem({ item }) {
+  const location = useLocation();
   const counts = useSelector(getIngredientCounts);
   const count = counts[item._id] || 0;
 
@@ -19,19 +21,22 @@ function BurgerIngredientsItem({ item, onClick }) {
   });
 
   return (
-    <li
-      className={styles.ingredient}
-      onClick={(event) => onClick(event, item)}
-      ref={drag}
+    <Link
+      className={styles.link}
+      to={`/ingredients/${item._id}`}
+      key={item._id}
+      state={{ background: location }}
     >
-      <img className={styles.image} src={item.image} alt={item.name} />
-      <div className={styles.price}>
-        <span className="mr-2">{item.price}</span>
-        <CurrencyIcon type="primary" />
-      </div>
-      <span className={styles.name}>{item.name}</span>
-      {count ? <Counter count={count} /> : undefined}
-    </li>
+      <li className={styles.ingredient} ref={drag}>
+        <img className={styles.image} src={item.image} alt={item.name} />
+        <div className={styles.price}>
+          <span className="mr-2">{item.price}</span>
+          <CurrencyIcon type="primary" />
+        </div>
+        <span className={styles.name}>{item.name}</span>
+        {count ? <Counter count={count} /> : undefined}
+      </li>
+    </Link>
   );
 }
 
