@@ -8,9 +8,9 @@ import { useDrop } from 'react-dnd';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { BurgerConstructorItem } from '@components/burger-constructor-item/burger-constructor-item.jsx';
-import { useModal } from '@components/hooks/useModal.js';
 import Modal from '@components/modal/modal.jsx';
 import OrderDetails from '@components/order-details/order-details.jsx';
+import { useModal } from '@hooks/useModal.js';
 import {
   addIngredient,
   getTotalPrice,
@@ -139,7 +139,7 @@ export const BurgerConstructor = () => {
           {isLoading ? 'Оформление...' : 'Оформить заказ'}
         </Button>
         {order && isModalOpen && (
-          <Modal showModal={isModalOpen} onClose={handleCloseOrderDetails}>
+          <Modal onClose={handleCloseOrderDetails}>
             <OrderDetails order={order} />
           </Modal>
         )}

@@ -6,7 +6,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { useFormWithValidation } from '@components/hooks/use-form-with-validation.js';
+import { useFormWithValidation } from '@hooks/use-form-with-validation.js';
 import { passwordResetReset } from '@services/user/actions.js';
 import { selectError } from '@services/user/slice.js';
 
@@ -35,7 +35,6 @@ const ResetPasswordPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch(passwordResetReset(values));
-    console.log('passwordResetResetRequested', passwordResetResetRequested);
     if (passwordResetResetRequested === 'true') {
       navigate('/login');
     }

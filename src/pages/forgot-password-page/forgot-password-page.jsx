@@ -2,7 +2,7 @@ import { Button, EmailInput } from '@krgaa/react-developer-burger-ui-components'
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { useFormWithValidation } from '@components/hooks/use-form-with-validation.js';
+import { useFormWithValidation } from '@hooks/use-form-with-validation.js';
 import { passwordReset } from '@services/user/actions.js';
 import { selectError } from '@services/user/slice.js';
 
@@ -23,7 +23,6 @@ const ForgotPasswordPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch(passwordReset(values));
-    console.log('passwordResetRequested', passwordResetRequested);
     if (passwordResetRequested === 'true') {
       navigate('/reset-password');
     }

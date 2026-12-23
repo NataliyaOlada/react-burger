@@ -6,7 +6,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import { useFormWithValidation } from '@components/hooks/use-form-with-validation.js';
+import { useFormWithValidation } from '@hooks/use-form-with-validation.js';
 import { login } from '@services/user/actions.js';
 import { selectError } from '@services/user/slice.js';
 

@@ -44,6 +44,7 @@ async function patchUser(formData) {
   return await fetchWithRefresh('auth/user', {
     method: 'PATCH',
     headers: {
+      'Content-Type': 'application/json',
       Authorization: localStorage.getItem('accessToken'),
     },
     body: JSON.stringify(formData),

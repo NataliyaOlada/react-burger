@@ -7,7 +7,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
-import { useFormWithValidation } from '@components/hooks/use-form-with-validation.js';
+import { useFormWithValidation } from '@hooks/use-form-with-validation.js';
 import { logout, updateUser } from '@services/user/actions.js';
 import { selectUser } from '@services/user/slice.js';
 import { validators } from '@utils/validators.js';
@@ -21,7 +21,7 @@ const ProfilePage = () => {
 
   const user = useSelector(selectUser);
 
-  const { values, handleChange, updateValue, errors, isValid } = useFormWithValidation({
+  const { values, handleChange, updateValue, errors } = useFormWithValidation({
     name: user.name,
     email: user.email,
     password: '',
@@ -32,9 +32,6 @@ const ProfilePage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!isValid) {
-      return;
-    }
     dispatch(updateUser(values));
   };
 
@@ -53,7 +50,7 @@ const ProfilePage = () => {
 
   return (
     <main className={styles.main}>
-      <nav className={`${styles.nav} pr-15`}>
+      <nav className={`${styles.nav} pr-10`}>
         <ul className={`${styles.list}`}>
           <li className={`${styles.item}`}>
             <NavLink
@@ -149,13 +146,7 @@ const ProfilePage = () => {
                 <Button type="primary" size="medium" htmlType="reset">
                   Oтмена
                 </Button>
-                <Button
-                  extraClass="ml-5"
-                  type="primary"
-                  size="medium"
-                  htmlType="submit"
-                  disabled={!isValid}
-                >
+                <Button extraClass="ml-5" type="primary" size="medium" htmlType="submit">
                   Сохранить
                 </Button>
               </>

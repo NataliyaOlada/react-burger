@@ -1,24 +1,15 @@
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
 import { selectIngredients } from '@services/slices/ingredientsSlice.js';
-import { fetchIngredients } from '@services/thunks.js';
 
 import styles from './ingredient-details.module.css';
 
 function IngredientDetails() {
-  const dispatch = useDispatch();
   const ingredients = useSelector(selectIngredients);
   const { id } = useParams();
 
   const currentIngredient = ingredients.find((ingredient) => ingredient._id === id);
-
-  useEffect(() => {
-    if (!ingredients.length) {
-      dispatch(fetchIngredients());
-    }
-  }, [dispatch]);
 
   return (
     <>

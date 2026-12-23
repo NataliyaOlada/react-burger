@@ -14,7 +14,6 @@ export const createOrder = createAsyncThunk(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: localStorage.getItem('accessToken'),
       },
       body: JSON.stringify({ ingredients }),
     });

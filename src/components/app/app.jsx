@@ -16,6 +16,7 @@ import ProfilePage from '@pages/profile-page/profile-page.jsx';
 import RegisterPage from '@pages/register-page/register-page.jsx';
 import ResetPasswordPage from '@pages/reset-password-page/reset-password-page.jsx';
 import { clearSelectedIngredient } from '@services/slices/selectedIngredientSlice.js';
+import { fetchIngredients } from '@services/thunks.js';
 import { checkUserAuth } from '@services/user/actions.js';
 
 import styles from './app.module.css';
@@ -29,6 +30,7 @@ export const App = () => {
 
   useEffect(() => {
     dispatch(checkUserAuth());
+    dispatch(fetchIngredients());
   }, [dispatch]);
 
   const handleModalClose = useCallback(() => {

@@ -2,6 +2,5 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 480px;
-  margin: auto;
+  min-width: 480px;
 }

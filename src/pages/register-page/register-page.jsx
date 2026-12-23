@@ -7,7 +7,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import { useFormWithValidation } from '@components/hooks/use-form-with-validation.js';
+import { useFormWithValidation } from '@hooks/use-form-with-validation.js';
 import { register } from '@services/user/actions.js';
 import { selectError, selectIsLoading } from '@services/user/slice.js';
 import { validators } from '@utils/validators.js';
@@ -45,9 +45,9 @@ const RegisterPage = () => {
             name={'name'}
             size={'default'}
             value={values.name}
-            onChange={handleChange}
             error={!errors.name && values.name}
             errorText={!errors.name && values.name ? validators.name.message : ''}
+            onChange={handleChange}
           />
         </div>
         <div className="pb-6">
