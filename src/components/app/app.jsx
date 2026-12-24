@@ -42,7 +42,7 @@ export const App = () => {
     <div className={styles.app}>
       <AppHeader />
       <Routes location={background || location}>
-        <Route path="/" element={<ProtectedRoute component={<Home />} />} />
+        <Route path="/" element={<Home />} />
         <Route
           path="/ingredients/:id"
           element={
