@@ -4,7 +4,7 @@ import BurgerIngredientsItem from '@components/burger-ingredients-item/burger-in
 
 import styles from './burger-ingredients-list.module.css';
 
-function BurgerIngredientsList({ type, onClick }) {
+function BurgerIngredientsList({ type }) {
   const { ingredients } = useSelector((state) => state.ingredients);
   const group = ingredients.filter((elem) => elem.type === type);
   const groups = {
@@ -17,11 +17,7 @@ function BurgerIngredientsList({ type, onClick }) {
       <h2>{groups[type]}</h2>
       <ul className={styles.ingredients}>
         {group.map((item) => (
-          <BurgerIngredientsItem
-            key={item._id}
-            item={item}
-            onClick={(event, item) => onClick(event, item)}
-          />
+          <BurgerIngredientsItem key={item._id} item={item} />
         ))}
       </ul>
     </div>

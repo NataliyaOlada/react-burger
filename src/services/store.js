@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 
+import userReducer from '../services/user/slice';
 import burgerConstructorReducer from './slices/burgerConstructorSlice';
 import ingredientsReducer from './slices/ingredientsSlice';
 import orderReducer from './slices/orderSlice';
@@ -11,5 +12,6 @@ export const store = configureStore({
     selectedIngredient: selectedIngredientReducer,
     order: orderReducer,
     burgerConstructor: burgerConstructorReducer,
+    user: userReducer,
   },
 });

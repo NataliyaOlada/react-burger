@@ -3,14 +3,14 @@ import {
   CurrencyIcon,
   Button,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
 import { useDrop } from 'react-dnd';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import { BurgerConstructorItem } from '@components/burger-constructor-item/burger-constructor-item.jsx';
-import { useModal } from '@components/hooks/useModal.js';
 import Modal from '@components/modal/modal.jsx';
 import OrderDetails from '@components/order-details/order-details.jsx';
+import { useModal } from '@hooks/useModal.js';
 import {
   addIngredient,
   getTotalPrice,
@@ -18,11 +18,11 @@ import {
   setBun,
 } from '@services/slices/burgerConstructorSlice.js';
 import { createOrder } from '@services/thunks.js';
+import { isTokenExists } from '@utils/tokens.js';
 
 import styles from './burger-constructor.module.css';
 
 export const BurgerConstructor = () => {
-  const [ingredientsConstructor, setIngredientsConstructor] = useState([]);
   const totalPrice = useSelector(getTotalPrice);
   const dispatch = useDispatch();
   const { bun, ingredients } = useSelector((state) => state.burgerConstructor);
@@ -30,14 +30,19 @@ export const BurgerConstructor = () => {
 
   const { isModalOpen, openModal, closeModal } = useModal();
 
-  const handleCreateOrder = () => {
-    ingredientsConstructor.push(bun._id);
-    for (const item of ingredients) {
-      ingredientsConstructor.push(item._id);
-    }
-    ingredientsConstructor.push(bun._id);
+  const navigate = useNavigate();
 
-    dispatch(createOrder(ingredientsConstructor));
+  const handleCreateOrder = () => {
+    // Проверка авторизации
+    if (!isTokenExists()) {
+      // Сохранение текущего пути, чтобы вернуться после логина
+      sessionStorage.setItem('returnPath', window.location.pathname);
+      navigate('/login');
+      return;
+    }
+
+    const orderIngredients = [bun._id, ...ingredients.map((item) => item._id), bun._id];
+    dispatch(createOrder(orderIngredients));
     openModal();
   };
 
@@ -63,7 +68,6 @@ export const BurgerConstructor = () => {
 
   function handleCloseOrderDetails() {
     closeModal();
-    setIngredientsConstructor([]);
   }
 
   return (
@@ -101,7 +105,7 @@ export const BurgerConstructor = () => {
             <div
               className={`${styles['empty-element-text']} text text_type_main-default`}
             >
-              Перетащите ингридиенты
+              Перетащите ингредиенты
             </div>
           </div>
         )}
@@ -139,7 +143,7 @@ export const BurgerConstructor = () => {
           {isLoading ? 'Оформление...' : 'Оформить заказ'}
         </Button>
         {order && isModalOpen && (
-          <Modal showModal={isModalOpen} onClose={handleCloseOrderDetails}>
+          <Modal onClose={handleCloseOrderDetails}>
             <OrderDetails order={order} />
           </Modal>
         )}
