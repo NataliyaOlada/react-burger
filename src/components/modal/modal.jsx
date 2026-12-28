@@ -6,7 +6,7 @@ import ModalOverlay from '@components/modal-overlay/modal-overlay.jsx';
 
 import styles from './modal.module.css';
 
-function Modal({ children, title, showModal, onClose }) {
+function Modal({ children, title, onClose }) {
   const modalRoot = document.getElementById('react-modals');
 
   useEffect(() => {
@@ -15,13 +15,12 @@ function Modal({ children, title, showModal, onClose }) {
         onClose();
       }
     }
-    if (showModal) {
-      document.addEventListener('keydown', handleEscClose);
-      return () => {
-        document.removeEventListener('keydown', handleEscClose);
-      };
-    }
-  }, [showModal]);
+
+    document.addEventListener('keydown', handleEscClose);
+    return () => {
+      document.removeEventListener('keydown', handleEscClose);
+    };
+  }, []);
 
   return createPortal(
     <>

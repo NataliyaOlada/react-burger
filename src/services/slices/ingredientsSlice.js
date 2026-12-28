@@ -14,6 +14,11 @@ const ingredientsSlice = createSlice({
   reducers: {
     // дополнительные редьюсеры при необходимости
   },
+  selectors: {
+    selectLoading: (state) => state.loading,
+    selectError: (state) => state.error,
+    selectIngredients: (state) => state.ingredients,
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchIngredients.pending, (state) => {
@@ -30,5 +35,8 @@ const ingredientsSlice = createSlice({
       });
   },
 });
+
+export const { selectIngredients, selectLoading, selectError } =
+  ingredientsSlice.selectors;
 
 export default ingredientsSlice.reducer;
